@@ -6,19 +6,19 @@ import { Clock, Phone, MessageCircle } from "lucide-react";
 
 export default function LocationSection() {
   return (
-    <section className="section-padding bg-bg-warm" id="location">
+    <section className="section-padding bg-bg-warm border-t border-border-light/40" id="location">
       <div className="container-custom">
         <ScrollAnimationWrapper>
           <SectionHeading
-            title="Find Us in Kigali"
-            subtitle="Located on KG 221 St — easy to find, always open"
+            title="Find Us in Kimihurura"
+            subtitle="Located on 2 KG 680 St — the heartbeat of Kigali's culinary & social scene"
           />
         </ScrollAnimationWrapper>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Map */}
           <ScrollAnimationWrapper>
-            <div className="rounded-2xl overflow-hidden shadow-xl border border-border-light h-[350px] sm:h-[400px]">
+            <div className="rounded-2xl overflow-hidden shadow-xl border border-border-light/40 h-[350px] sm:h-[400px]">
               <iframe
                 src={siteConfig.googleMapsEmbed}
                 width="100%"
@@ -27,7 +27,7 @@ export default function LocationSection() {
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Taste of Kigali location on Google Maps"
+                title="The Time Restaurant location on Google Maps"
               />
             </div>
           </ScrollAnimationWrapper>
@@ -43,51 +43,53 @@ export default function LocationSection() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-xl text-text-heading">
+                  <h3 className="font-heading font-bold text-xl text-white uppercase tracking-wider">
                     Our Location
                   </h3>
-                  <p className="text-text-body text-sm">{siteConfig.address}</p>
+                  <p className="text-text-body text-sm mt-1">{siteConfig.address}</p>
                 </div>
               </div>
 
               <div className="space-y-4 mb-8">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/60">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
                   <Clock className="w-6 h-6 text-primary" />
                   <div>
-                    <p className="font-heading font-semibold text-text-heading text-sm">
+                    <p className="font-heading font-semibold text-white text-sm uppercase tracking-wider">
                       Hours
                     </p>
-                    <p className="text-primary font-bold">
-                      Open 24/7 — We Never Close!
+                    <p className="text-primary font-bold text-sm">
+                      {siteConfig.hours}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/60">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
                   <Phone className="w-6 h-6 text-primary" />
                   <div>
-                    <p className="font-heading font-semibold text-text-heading text-sm">
+                    <p className="font-heading font-semibold text-white text-sm uppercase tracking-wider">
                       Phone
                     </p>
-                    <a href={`tel:${siteConfig.phone}`} className="text-text-body hover:text-primary transition-colors">
-                      {siteConfig.phone}
-                    </a>
+                    <div className="flex flex-col text-sm">
+                      <a href={`tel:${siteConfig.phone}`} className="text-text-body hover:text-primary transition-colors">
+                        {siteConfig.phone}
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/60">
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
                   <MessageCircle className="w-6 h-6 text-whatsapp" />
                   <div>
-                    <p className="font-heading font-semibold text-text-heading text-sm">
+                    <p className="font-heading font-semibold text-white text-sm uppercase tracking-wider">
                       WhatsApp
                     </p>
                     <a
                       href={siteConfig.whatsappLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-whatsapp-dark hover:text-whatsapp transition-colors font-medium"
+                      className="text-whatsapp-dark hover:text-whatsapp transition-colors text-sm font-medium"
                     >
-                      Message us to order
+                      Message us for booking
                     </a>
                   </div>
                 </div>
@@ -131,3 +133,4 @@ export default function LocationSection() {
     </section>
   );
 }
+

@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Oswald, Inter, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { siteConfig } from "@/data/site-config";
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,7 +14,7 @@ const inter = Inter({
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-accent",
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -63,13 +57,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${oswald.variable} ${inter.variable} ${playfair.variable}`}
+      className={`${inter.variable} ${playfair.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#CC5A5A" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#cb2f30" />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="min-h-screen flex flex-col antialiased bg-bg-cream selection:bg-primary selection:text-white">
+      <body className="min-h-screen flex flex-col antialiased bg-bg-dark text-text-body selection:bg-primary selection:text-white pb-16 md:pb-0">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
@@ -78,3 +73,4 @@ export default function RootLayout({
     </html>
   );
 }
+

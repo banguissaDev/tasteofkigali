@@ -1,115 +1,88 @@
 "use client";
 
-import { useRef } from "react";
-import { reviews, averageRating, totalReviews } from "@/data/reviews-data";
+import { reviews } from "@/data/reviews-data";
 import { siteConfig } from "@/data/site-config";
-import SectionHeading from "./SectionHeading";
-import ReviewCard from "./ReviewCard";
 import CTAButton from "./CTAButton";
 import ScrollAnimationWrapper from "./ScrollAnimationWrapper";
-import { Star } from "lucide-react";
+import { Star, Quote } from "lucide-react";
 
 export default function ReviewsSection() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      const scrollAmount = 360;
-      scrollRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
-
   return (
-    <section className="section-padding bg-bg-cream" id="reviews">
+    <section className="section-padding bg-bg-dark" id="reviews">
       <div className="container-custom">
-        <ScrollAnimationWrapper>
-          <SectionHeading
-            title="What Our Customers Say"
-            subtitle="Real reviews from real food lovers in Kigali"
-          />
-        </ScrollAnimationWrapper>
-
-        {/* Rating Summary */}
-        <ScrollAnimationWrapper delay={100}>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10 p-6 rounded-2xl bg-white/80 border border-border-light max-w-lg mx-auto">
-            <div className="text-center">
-              <p className="font-heading text-5xl font-bold text-text-heading">
-                {averageRating}
-              </p>
-              <div className="flex items-center gap-0.5 mt-1 justify-center">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg
-                    key={i}
-                    className={`w-5 h-5 ${
-                      i < Math.round(averageRating) ? "text-star" : "text-border-light"
-                    }`}
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-text-light text-sm mt-1">
-                {totalReviews} Google Reviews
-              </p>
-            </div>
-            <div className="hidden sm:block w-px h-16 bg-border-light" />
-            <div className="text-center sm:text-left">
-              <p className="text-text-body text-sm mb-2">
-                Loved by locals & visitors alike
-              </p>
-              <CTAButton
-                href={siteConfig.googleReviewUrl}
-                variant="outline"
-                size="sm"
-                external
-                icon={<Star className="w-4 h-4 fill-current" />}
-              >
-                Leave a Review
-              </CTAButton>
-            </div>
+        <ScrollAnimationWrapper animation="fade-up">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="w-8 h-px bg-primary/60" />
+            <span className="font-heading text-xs uppercase tracking-[0.25em] text-primary">
+              Testimonials
+            </span>
           </div>
         </ScrollAnimationWrapper>
 
-        {/* Reviews Carousel */}
-        <ScrollAnimationWrapper delay={200}>
-          <div className="relative">
-            {/* Scroll buttons */}
-            <button
-              onClick={() => scroll("left")}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-border-light flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 hidden md:flex cursor-pointer"
-              aria-label="Scroll reviews left"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
+        <ScrollAnimationWrapper animation="fade-up" delay={100}>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-[2.8rem] text-text-heading leading-tight mb-12">
+            What our guests{" "}
+            <span className="italic text-primary font-normal">say.</span>
+          </h2>
+        </ScrollAnimationWrapper>
 
-            <button
-              onClick={() => scroll("right")}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 z-10 w-10 h-10 rounded-full bg-white shadow-lg border border-border-light flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 hidden md:flex cursor-pointer"
-              aria-label="Scroll reviews right"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+        {/* Reviews grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {reviews.slice(0, 3).map((review, index) => (
+            <ScrollAnimationWrapper key={review.id} animation="fade-up" delay={index * 120}>
+              <div className="p-6 sm:p-8 rounded-2xl bg-surface border border-border-light hover:border-primary/20 hover:shadow-lg transition-all duration-500 h-full flex flex-col">
+                {/* Quote icon */}
+                <Quote className="w-8 h-8 text-primary/20 mb-4 rotate-180" />
 
-            {/* Scrollable reviews */}
-            <div
-              ref={scrollRef}
-              className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide px-1 snap-x snap-mandatory"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {reviews.map((review) => (
-                <div key={review.id} className="snap-start">
-                  <ReviewCard review={review} />
+                {/* Review text */}
+                <p className="text-text-body text-sm leading-relaxed flex-1 mb-6">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+
+                {/* Reviewer info */}
+                <div className="flex items-center justify-between pt-4 border-t border-border-light/50">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                      <span className="font-heading font-bold text-primary text-sm">
+                        {review.avatar}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="font-heading font-semibold text-text-heading text-sm">
+                        {review.name}
+                      </p>
+                      <p className="text-text-light text-xs">{review.date}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-0.5">
+                    {Array.from({ length: review.rating }).map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 text-secondary fill-secondary" />
+                    ))}
+                  </div>
                 </div>
-              ))}
+              </div>
+            </ScrollAnimationWrapper>
+          ))}
+        </div>
+
+        {/* Rating summary */}
+        <ScrollAnimationWrapper animation="fade-up" delay={400}>
+          <div className="text-center">
+            <div className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-surface border border-border-light">
+              <div className="flex items-center gap-0.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-5 h-5 text-secondary fill-secondary" />
+                ))}
+              </div>
+
+              <CTAButton
+                href={siteConfig.googleReviewUrl}
+                variant="ghost"
+                size="sm"
+                external
+              >
+                Leave a Review →
+              </CTAButton>
             </div>
           </div>
         </ScrollAnimationWrapper>

@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
       href={siteConfig.whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 group"
+      className="hidden md:inline-flex fixed bottom-6 right-6 z-50 group"
       id="whatsapp-floating-btn"
       aria-label="Order on WhatsApp"
     >

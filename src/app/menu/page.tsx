@@ -4,18 +4,17 @@ import MenuPageClient from "./MenuPageClient";
 export const metadata: Metadata = {
   title: "Menu",
   description:
-    "Explore the full menu at Taste of Kigali — authentic Rwandan breakfast, lunch, dinner, snacks and drinks. Affordable prices, served 24/7. Order on WhatsApp!",
+    "Explore the premium fusion menu at The Time Restaurant Kigali — authentic Chinese dim sum, Sichuan stir-fries, hand-tossed artisanal pizzas, and charcoal grills in Kimihurura.",
   keywords: [
-    "Taste of Kigali menu",
-    "Rwandan food menu",
-    "Kigali restaurant menu",
-    "brochettes",
-    "isombe",
-    "agatogo",
-    "affordable food Kigali",
+    "The Time Restaurant menu",
+    "Chinese food Kigali",
+    "artisanal pizza Kigali",
+    "charcoal grills Kigali",
+    "Kimihurura restaurant menu",
   ],
 };
 
 export default function MenuPage() {
   return <MenuPageClient />;
 }
+
