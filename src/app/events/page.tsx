@@ -3,6 +3,7 @@ import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import CTAButton from "@/components/CTAButton";
 import ScrollAnimationWrapper from "@/components/ScrollAnimationWrapper";
+import { siteConfig } from "@/data/site-config";
 import { Calendar, Clock, MapPin, Music } from "lucide-react";
 
 export const metadata: Metadata = {
