@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, ReactNode } from "react";
+import { ElementType, useEffect, useRef, ReactNode } from "react";
 
 export type ScrollAnimation =
   | "fade-up"
@@ -23,7 +23,7 @@ interface ScrollAnimationWrapperProps {
   threshold?: number;
   once?: boolean;
   stagger?: number;
-  tag?: keyof JSX.IntrinsicElements;
+  tag?: ElementType;
 }
 
 const animationClasses: Record<ScrollAnimation, { hidden: string; visible: string }> = {
